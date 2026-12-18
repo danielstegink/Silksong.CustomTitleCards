@@ -51,7 +51,6 @@ namespace CustomTitleCards.HarmonyPatches
                 gmsText = silkTitleText.gameObject;
             }
 
-
 #pragma warning disable CS8602 // Dereference of a possibly null reference.
             gmsImage.SetActive(false);
             gmsText.SetActive(true);
