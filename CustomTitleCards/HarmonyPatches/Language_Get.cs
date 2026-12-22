@@ -4,7 +4,7 @@ using TeamCherry.Localization;
 
 namespace CustomTitleCards.HarmonyPatches
 {
-    [HarmonyPatch(typeof(Language), "Get", new System.Type[] { typeof(string), typeof(string) })]
+    [HarmonyPatch(typeof(Language), "Get", [typeof(string), typeof(string)])]
     public static class Language_Get
     {
         [HarmonyPostfix]
@@ -17,9 +17,12 @@ namespace CustomTitleCards.HarmonyPatches
             }
 
             // Get the custom text
-            string overrideValue = ConfigSettings.Presets[key].Value;
-            //CustomTitleCards.instance.Log($"{sheetTitle}, {key}: {__result} -> {overrideValue}");
-            __result = overrideValue;
+            if (ConfigSettings.Presets.ContainsKey(key))
+            {
+                string overrideValue = ConfigSettings.Presets[key].Value;
+                //CustomTitleCards.instance.Log($"{sheetTitle}, {key}: {__result} -> {overrideValue}");
+                __result = overrideValue;
+            }
         }
     }
 }

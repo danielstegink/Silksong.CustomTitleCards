@@ -20,11 +20,8 @@
     <PackageIcon>icon.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/danielstegink/Silksong.SilkAndSong</RepositoryUrl>
-    <!--<DllPath>..\..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Hollow Knight Silksong\Hollow Knight Silksong_Data\Managed</DllPath>-->
+    <!--<DllPath>C:\Program Files (x86)\Steam\steamapps\common\Hollow Knight Silksong\Hollow Knight Silksong_Data\Managed</DllPath>-->
   </PropertyGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Resources\*.png" />
-  </ItemGroup>
   <ItemGroup>
     <Content Remove="C:\Users\danie\.nuget\packages\wishutil\0.1.2\contentFiles\any\netstandard2.1\en.json" />
   </ItemGroup>
@@ -72,8 +69,6 @@
     <ItemGroup>
       <Binaries Include="$(TargetPath)" LocalDir="/" PackDir="/" />
       <Binaries Include="$(TargetDir)/$(TargetName).pdb" LocalDir="/" PackDir="/" />
-      <Binaries Include="$(ProjectDir)/../languages/*.json" LocalDir="/languages" PackDir="languages" />
-      <Binaries Include="$(ProjectDir)/../languages/*.json" PackDir="/plugins/languages/" />
     </ItemGroup>
     <PropertyGroup>
       <ThunderstoreDir>$(ProjectDir)/../thunderstore</ThunderstoreDir>
