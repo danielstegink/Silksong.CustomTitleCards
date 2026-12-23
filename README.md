@@ -1,7 +1,7 @@
 # Custom Title Cards
 This mod allows the player to replace all title
 cards. This means you can change the intro text for
-bosses, areas, and NPCs.
+Acts, bosses, areas, and NPCs.
 
 To modify a title card, open the Bepinex menu (F1).
 Title cards are split into individual categories, 

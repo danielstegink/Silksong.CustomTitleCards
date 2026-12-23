@@ -25,13 +25,22 @@ namespace CustomTitleCards.Settings
                 defaults.Add(key, Language.Get(key, "Titles"));
             }
 
+            foreach (string key in Language.GetKeys("General"))
+            {
+                if (key.StartsWith("ACT_"))
+                {
+                    defaults.Add(key, Language.Get(key, "General"));
+                }
+            }
+
             // Next, combine defaults so you have a complete string, a shared prefix, and a list of related keys
             Dictionary<string, ConfigSection> sections = new Dictionary<string, ConfigSection>();
             foreach (string key in defaults.Keys)
             {
                 string prefix = key.Replace("_MAIN", "")
                                     .Replace("_SUPER", "")
-                                    .Replace("_SUB", "");
+                                    .Replace("_SUB", "")
+                                    .Replace("_NAME", "");
                 if (!sections.Keys.Contains(prefix))
                 {
                     sections.Add(prefix, new ConfigSection());
@@ -51,6 +60,15 @@ namespace CustomTitleCards.Settings
                 {
                     index = 2;
                 }
+                else if (key.StartsWith("ACT_") && 
+                            key.EndsWith("_NAME"))
+                {
+                    index = 1;
+                }
+                else if (key.Equals("GAME_TITLE"))
+                {
+                    index = 0;
+                }
 
                 if (index >= 0)
                 {
@@ -64,9 +82,15 @@ namespace CustomTitleCards.Settings
             {
                 ConfigSection section = sections[prefix];
                 string sectionName = section.CompleteString();
-                for (int i = 0; i < 3; i++)
+                int length = sections[prefix].Keys.Length;
+                for (int i = 0; i < length; i++)
                 {
                     string key = sections[prefix].Keys[i];
+                    if (string.IsNullOrWhiteSpace(key))
+                    {
+                        continue;
+                    }
+
                     string userFriendlyKey = $"{prefix}_{i + 1}";
                     string defaultValue = section.Texts[i];
                     Presets.Add(key, config.Bind(sectionName, userFriendlyKey, defaultValue, ""));
